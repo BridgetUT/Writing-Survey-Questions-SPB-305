@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survey Writing Learning Module</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        /* Lesson Styles */
+        .lesson-content {
+            padding: 40px;
+            display: block;
+        }
+        
+        .lesson-content.hidden {
+            display: none;
+        }
+        
+        .lesson-section {
+            margin-bottom: 35px;
+        }
+        
+        .lesson-section h2 {
+            color: #1e3c72;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .lesson-section h3 {
+            color: #2a5298;
+            font-size: 1.3em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .lesson-section p {
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+        
+        .key-point {
+            background: #f0f4ff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .key-point strong {
+            color: #1e3c72;
+            font-size: 1.1em;
+        }
+        
+        .example-box {
+            background: #fff9e6;
+            border: 2px solid #ffd700;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        
+        .example-box .bad {
+            color: #dc2626;
+            font-weight: 600;
+        }
+        
+        .example-box .good {
+            color: #059669;
+            font-weight: 600;
+        }
+        
+        .rule-list {
+            background: #f9f9f9;
+            padding: 20px 20px 20px 45px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid #764ba2;
+        }
+        
+        .rule-list li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .start-activity-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 30px auto;
+            display: block;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+        }
+        
+        .start-activity-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+        
+        /* Activity Styles */
+        .activity-content {
+            display: none;
+        }
+        
+        .activity-content.active {
+            display: block;
+        }
+        
+        .progress-container {
+            background: #f0f0f0;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .progress-bar {
+            flex: 1;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-right: 20px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .score {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #333;
+        }
+        
+        .quiz-content {
+            padding: 40px;
+        }
+        
+        .question-card {
+            background: #f9f9f9;
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+        
+        .question-text {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .response-options {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-style: italic;
+            color: #555;
+        }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .option-btn {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-size: 1em;
+        }
+        
+        .option-btn:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .option-btn.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .option-btn.correct {
+            background: #10b981;
+            color: white;
+            border-color: #10b981;
+        }
+        
+        .option-btn.incorrect {
+            background: #ef4444;
+            color: white;
+            border-color: #ef4444;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .feedback.show {
+            display: block;
+        }
+        
+        .feedback.correct {
+            background: #d1fae5;
+            border-left: 5px solid #10b981;
+        }
+        
+        .feedback.incorrect {
+            background: #fee2e2;
+            border-left: 5px solid #ef4444;
+        }
+        
+        .feedback-title {
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .feedback-text {
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .next-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .next-btn:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+        
+        .final-screen {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+        
+        .final-screen.show {
+            display: block;
+        }
+        
+        .final-score {
+            font-size: 4em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+        }
+        
+        .restart-btn, .back-lesson-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        
+        .performance-message {
+            font-size: 1.3em;
+            color: #333;
+            margin: 20px 0;
+        }
+        
+        .intro-box {
+            background: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 2px solid #667eea;
+        }
+        
+        .intro-box p {
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏈 Survey Writing for Sports Marketing 🏀</h1>
+            <p>Learn the fundamentals, then test your skills!</p>
+        </div>
+        
+        <!-- LESSON SECTION -->
+        <div class="lesson-content" id="lessonContent">
+            <div class="intro-box">
+                <p><strong>Welcome!</strong> Before you practice identifying survey problems, let's review the key principles of writing effective survey questions for sports marketing research. Read through this refresher, then click the button at the bottom to start the interactive activity.</p>
+            </div>
+            
+            <div class="lesson-section">
+                <h2>📊 Question Types</h2>
+                
+                <h3>Categorical Questions (Nominal Data)</h3>
+                <p>Use these when you want to count responses or see what percentage chose each option.</p>
+                <div class="example-box">
+                    <strong>Examples:</strong><br>
+                    • Yes/No: "Do you own a team jersey?"<br>
+                    • Multiple Choice: "What is your primary reason for attending games?" (Team loyalty, Entertainment, Social experience, Family tradition)<br>
+                    • Checkbox: "Which stadium amenities have you used?" (Concessions, Team store, Premium seating, Family zone)
+                </div>
+                
+                <h3>Ordinal Questions</h3>
+                <p>These have a natural order but don't allow for precise statistical calculations.</p>
+                <div class="example-box">
+                    <strong>Example:</strong> "How frequently do you attend home games?"<br>
+                    (Never, Once per season, 2-5 times, 6-10 times, More than 10 times)
+                </div>
+                
+                <h3>Interval and Ratio Questions</h3>
+                <p>Provide detailed data for averages, correlations, and statistical analysis.</p>
+                <div class="example-box">
+                    <strong>Examples:</strong><br>
+                    • Interval (Likert): "Rate the quality of stadium WiFi: 1 (Poor) to 7 (Excellent)"<br>
+                    • Ratio: "How many minutes before game time do you typically arrive at the venue?"
+                </div>
+            </div>
+            
+            <div class="lesson-section">
+                <h2>✅ Five Rules for Quality Questions</h2>
+                
+                <div class="key-point">
+                    <strong>1. Be Clear and Specific</strong>
+                    <div class="example-box">
+                        <span class="bad">❌ Bad:</span> "Have you been to a hockey game?"<br>
+                        <span class="good">✓ Better:</span> "How many Nashville Predators games have you attended in the past two years at Bridgestone Arena?"
+                    </div>
+                    <p>Specify the team, time period, and location for meaningful data.</p>
+                </div>
+                
+                <div class="key-point">
+                    <strong>2. Avoid Double-Barreled Questions</strong>
+                    <div class="example-box">
+                        <span class="bad">❌ Bad:</span> "Do you like hotdogs and hamburgers?"<br>
+                        <span class="good">✓ Better:</span> Ask separately: "How much do you like hotdogs?" and "How much do you like hamburgers?"
+                    </div>
+                    <p>Don't combine multiple ideas into one question—it confuses respondents.</p>
+                </div>
+                
+                <div class="key-point">
+                    <strong>3. Avoid Leading Questions</strong>
+                    <div class="example-box">
+                        <span class="bad">❌ Bad:</span> "How much do you agree that LeBron James is the best player of all time?"<br>
+                        <span class="good">✓ Better:</span> "Please indicate your agreement: 'LeBron James is the best professional basketball player of all time.'"
+                    </div>
+                    <p>Always include a neutral midpoint like "Neither agree nor disagree."</p>
+                </div>
+                
+                <div class="key-point">
+                    <strong>4. Make Answers Mutually Exclusive</strong>
+                    <div class="example-box">
+                        <span class="bad">❌ Bad:</span> "How many Reds games do you attend per season?" (1–5, 5–10, 10–15)<br>
+                        <span class="good">✓ Better:</span> (1–5, 6–10, 11–15)
+                    </div>
+                    <p>Avoid overlapping ranges so respondents fit clearly into one category.</p>
+                </div>
+                
+                <div class="key-point">
+                    <strong>5. Don't Force a Response</strong>
+                    <p>Always offer options like "None," "Not applicable," or "Prefer not to answer" when appropriate. Not everyone will have experience with every topic.</p>
+                </div>
+            </div>
+            
+            <div class="lesson-section">
+                <h2>⚠️ Common Pitfalls to Avoid</h2>
+                <ul class="rule-list">
+                    <li><strong>Bias:</strong> Place sensitive demographic questions (gender, income) at the END of surveys to avoid skewing responses</li>
+                    <li><strong>Incomplete Options:</strong> Always include "Other" and neutral/"N/A" options when questions might not apply to everyone</li>
+                    <li><strong>Survey Fatigue:</strong> Keep surveys focused and short—avoid unnecessary questions</li>
+                    <li><strong>Framing Effects:</strong> Stay neutral in instructions; don't reveal what outcome you want</li>
+                </ul>
+            </div>
+            
+            <div class="lesson-section">
+                <h2>🎯 Remember</h2>
+                <p style="font-size: 1.15em; font-weight: 500;">The quality of your survey questions directly impacts the value of your results. Poor questions lead to poor data—and poor marketing decisions. Take time to craft clear, unbiased, specific questions that will give you actionable insights!</p>
+            </div>
+            
+            <button class="start-activity-btn" onclick="startActivity()">Ready? Start the Practice Activity! →</button>
+        </div>
+        
+        <!-- ACTIVITY SECTION -->
+        <div class="activity-content" id="activityContent">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="score">Score: <span id="score">0</span>/<span id="total">8</span></div>
+            </div>
+            
+            <div class="quiz-content" id="quizContent">
+                <!-- Questions will be inserted here -->
+            </div>
+            
+            <div class="final-screen" id="finalScreen">
+                <h2>Quiz Complete! 🎉</h2>
+                <div class="final-score" id="finalScore"></div>
+                <div class="performance-message" id="performanceMessage"></div>
+                <button class="restart-btn" onclick="restartQuiz()">Try Again</button>
+                <button class="back-lesson-btn" onclick="backToLesson()">Review Lesson</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "Do you enjoy attending NFL games and watching games on TV?",
+                options: [
+                    "No problems - this is a well-written question",
+                    "Double-barreled question",
+                    "Leading question",
+                    "Not specific enough"
+                ],
+                correct: 1,
+                explanation: "This is a <strong>double-barreled question</strong>. It asks about two different things (attending games in person AND watching on TV) in one question. A respondent might love going to games but rarely watch on TV, or vice versa. Split this into two separate questions to get accurate data on each behavior."
+            },
+            {
+                question: "How much do you spend annually on sports merchandise?",
+                responses: "Response options: $0-$50, $50-$100, $100-$200, $200+",
+                options: [
+                    "No problems - responses are well-designed",
+                    "Answers are not mutually exclusive",
+                    "Missing 'Prefer not to answer' option",
+                    "Should use interval scale instead"
+                ],
+                correct: 1,
+                explanation: "The response options are <strong>not mutually exclusive</strong>. If someone spends exactly $50, they could select either '$0-$50' or '$50-$100'. The same overlap exists at $100 and $200. Better options would be: $0-$50, $51-$100, $101-$200, $201+, so each respondent fits clearly into one category."
+            },
+            {
+                question: "How strongly do you agree that attending live sporting events is more exciting than watching at home?",
+                responses: "Response scale: Strongly Agree to Strongly Disagree",
+                options: [
+                    "No problems - this is well-written",
+                    "Leading question - assumes live events are better",
+                    "Double-barreled question",
+                    "Missing response options"
+                ],
+                correct: 1,
+                explanation: "This is a <strong>leading question</strong>. By using 'more exciting,' it suggests that live events ARE more exciting and pressures respondents toward agreement. A better approach: 'Please indicate your agreement: Live sporting events are more exciting than watching games at home.' Always include a neutral midpoint like 'Neither agree nor disagree.'"
+            },
+            {
+                question: "Which sports streaming service do you currently use?",
+                responses: "Response options: ESPN+, Peacock, Paramount+, DAZN, YouTube TV",
+                options: [
+                    "No problems - good categorical question",
+                    "Should include 'None' or 'I don't use streaming services'",
+                    "Too many options listed",
+                    "Should use ranking scale instead"
+                ],
+                correct: 1,
+                explanation: "This question needs a <strong>'None' or 'I don't use streaming services' option</strong>. Not all respondents may use sports streaming services. Without this option, you force people who don't stream sports to pick one anyway, which corrupts your data. Always offer 'Not applicable' type options when the question might not apply to everyone."
+            },
+            {
+                question: "Do you think the ticket prices are fair?",
+                options: [
+                    "No problems - clear and concise",
+                    "Not clear or specific enough",
+                    "Should use Likert scale",
+                    "Leading question"
+                ],
+                correct: 1,
+                explanation: "This question is <strong>not clear or specific enough</strong>. Which venue? Which team? Which seating section? What time period? A better version: 'Do you think ticket prices for Kentucky Wildcats basketball games at Rupp Arena for the 2024-25 season are fair?' Specificity about the team, venue, and timeframe ensures you collect meaningful, actionable data."
+            },
+            {
+                question: "How often do you purchase concessions at sporting events?",
+                responses: "Response options: Every time | Most times | Sometimes | Rarely | Never | Prefer not to answer",
+                options: [
+                    "No problems - appropriate ordinal scale",
+                    "Should add specific frequency numbers",
+                    "This is a leading question",
+                    "Missing 'N/A - Don't attend events' option"
+                ],
+                correct: 0,
+                explanation: "<strong>This is well-written!</strong> The response options form a clear ordinal scale, are mutually exclusive, include a 'Prefer not to answer' option, and the frequency terms are easy for respondents to interpret. This will give you useful data about concession purchasing behavior patterns."
+            },
+            {
+                question: "How likely are you to recommend FC Cincinnati games to friends or family?",
+                responses: "Response scale: 1 (Not at all likely) - 5 (Extremely likely)",
+                options: [
+                    "No problems - good interval question",
+                    "Should add 'N/A - Never attended' option",
+                    "Leading question",
+                    "Not specific about timeframe"
+                ],
+                correct: 1,
+                explanation: "This question needs a <strong>'N/A - Never attended' or 'Not applicable' option</strong>. Some respondents may have never been to an FC Cincinnati game, so they can't accurately rate their likelihood to recommend it. Don't force a response from people who lack relevant experience. Always provide an opt-out when the question might not apply."
+            },
+            {
+                question: "Are you satisfied with the parking availability and ease of entering the stadium?",
+                responses: "Response scale: Very Dissatisfied to Very Satisfied",
+                options: [
+                    "No problems - comprehensive satisfaction question",
+                    "Double-barreled question",
+                    "Not specific enough",
+                    "Missing neutral option"
+                ],
+                correct: 1,
+                explanation: "This is a <strong>double-barreled question</strong>. It asks about two separate aspects: parking availability AND ease of entry. Someone might find parking easy but get frustrated with long security lines at the gates. Split into two questions: one about parking and one about stadium entry, so you can identify which specific area needs improvement."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedAnswer = null;
+
+        function startActivity() {
+            document.getElementById('lessonContent').classList.add('hidden');
+            document.getElementById('activityContent').classList.add('active');
+            loadQuestion();
+        }
+
+        function backToLesson() {
+            document.getElementById('activityContent').classList.remove('active');
+            document.getElementById('lessonContent').classList.remove('hidden');
+            document.getElementById('finalScreen').classList.remove('show');
+            document.getElementById('quizContent').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        function loadQuestion() {
+            const content = document.getElementById('quizContent');
+            const q = questions[currentQuestion];
+            
+            let html = `
+                <div class="question-card">
+                    <div class="question-text">${q.question}</div>
+                    ${q.responses ? `<div class="response-options">Response Options: ${q.responses}</div>` : ''}
+                </div>
+                
+                <h3 style="margin-bottom: 15px;">What's the problem with this survey item?</h3>
+                
+                <div class="options-grid" id="optionsGrid">
+            `;
+            
+            q.options.forEach((option, index) => {
+                html += `<button class="option-btn" onclick="selectAnswer(${index})">${option}</button>`;
+            });
+            
+            html += `
+                </div>
+                <button class="submit-btn" id="submitBtn" onclick="checkAnswer()" disabled>Submit Answer</button>
+                <div class="feedback" id="feedback"></div>
+            `;
+            
+            content.innerHTML = html;
+            selectedAnswer = null;
+            updateProgress();
+        }
+
+        function selectAnswer(index) {
+            selectedAnswer = index;
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach((btn, i) => {
+                btn.classList.remove('selected');
+                if (i === index) {
+                    btn.classList.add('selected');
+                }
+            });
+            document.getElementById('submitBtn').disabled = false;
+        }
+
+        function checkAnswer() {
+            const q = questions[currentQuestion];
+            const feedback = document.getElementById('feedback');
+            const buttons = document.querySelectorAll('.option-btn');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            submitBtn.disabled = true;
+            
+            buttons.forEach((btn, i) => {
+                btn.style.pointerEvents = 'none';
+                if (i === q.correct) {
+                    btn.classList.add('correct');
+                } else if (i === selectedAnswer) {
+                    btn.classList.add('incorrect');
+                }
+            });
+            
+            if (selectedAnswer === q.correct) {
+                score++;
+                feedback.className = 'feedback correct show';
+                feedback.innerHTML = `
+                    <div class="feedback-title">✓ Correct!</div>
+                    <div class="feedback-text">${q.explanation}</div>
+                    <button class="next-btn" onclick="nextQuestion()">Next Question →</button>
+                `;
+            } else {
+                feedback.className = 'feedback incorrect show';
+                feedback.innerHTML = `
+                    <div class="feedback-title">✗ Not quite</div>
+                    <div class="feedback-text">${q.explanation}</div>
+                    <button class="next-btn" onclick="nextQuestion()">Next Question →</button>
+                `;
+            }
+            
+            document.getElementById('score').textContent = score;
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showFinalScreen();
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function showFinalScreen() {
+            document.getElementById('quizContent').style.display = 'none';
+            document.getElementById('finalScreen').classList.add('show');
+            document.getElementById('finalScore').textContent = score + '/' + questions.length;
+            
+            const percentage = (score / questions.length) * 100;
+            let message = '';
+            
+            if (percentage === 100) {
+                message = '🏆 Perfect score! You have mastered survey writing principles!';
+            } else if (percentage >= 75) {
+                message = '🌟 Great job! You have a strong understanding of survey design.';
+            } else if (percentage >= 50) {
+                message = '👍 Good effort! Review the feedback to strengthen your skills.';
+            } else {
+                message = '📚 Keep learning! Review the course material and try again.';
+            }
+            
+            document.getElementById('performanceMessage').textContent = message;
+            document.getElementById('progressFill').style.width = '100%';
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            selectedAnswer = null;
+            document.getElementById('score').textContent = '0';
+            document.getElementById('quizContent').style.display = 'block';
+            document.getElementById('finalScreen').classList.remove('show');
+            loadQuestion();
+        }
+    </script>
+</body>
+</html>
